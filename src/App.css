@@ -1,0 +1,157 @@
+.app {
+  position: relative;
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  color: rgba(230, 238, 255, 0.92);
+}
+
+.space-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 35%, #1a2744 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 100%, #0c1224 0%, transparent 50%),
+    linear-gradient(180deg, #070b16 0%, #0a1020 40%, #0d1528 70%, #0a0e1a 100%);
+}
+
+.clock {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(1.25rem, 4vh, 2.5rem);
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0 1rem;
+  user-select: none;
+  pointer-events: none;
+}
+
+.clock-time {
+  font-family: 'SF Mono', 'Roboto Mono', 'Fira Code', 'Cascadia Code', ui-monospace,
+    Menlo, Consolas, monospace;
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: #f2f6ff;
+  text-shadow:
+    0 0 8px rgba(200, 220, 255, 0.55),
+    0 0 22px rgba(180, 205, 255, 0.35),
+    0 0 48px rgba(140, 170, 255, 0.2);
+}
+
+.clock-tz {
+  font-family: 'SF Mono', 'Roboto Mono', ui-monospace, Menlo, Consolas, monospace;
+  font-size: clamp(0.7rem, 1.6vw, 0.95rem);
+  letter-spacing: 0.04em;
+  color: rgba(190, 205, 230, 0.55);
+  text-shadow: 0 0 10px rgba(160, 185, 230, 0.15);
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.earth-canvas {
+  width: min(100vw, 920px);
+  height: min(72vh, 720px);
+  touch-action: none;
+}
+
+.earth-canvas canvas {
+  outline: none;
+}
+
+.globe-fallback {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.95rem;
+  color: rgba(180, 200, 230, 0.5);
+  letter-spacing: 0.06em;
+  animation: pulse-soft 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.sun-info {
+  position: relative;
+  z-index: 2;
+  width: min(920px, 100%);
+  padding: 0.5rem 1.25rem 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem 1.25rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sun-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 12px;
+  background: linear-gradient(
+    160deg,
+    rgba(30, 45, 80, 0.28) 0%,
+    rgba(12, 18, 36, 0.22) 100%
+  );
+  border: 1px solid rgba(140, 170, 220, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.sun-info-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(170, 195, 230, 0.5);
+}
+
+.sun-info-value {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  font-weight: 500;
+  color: rgba(225, 235, 255, 0.92);
+  letter-spacing: 0.01em;
+}
+
+.sun-info-detail {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: clamp(0.68rem, 1.5vw, 0.78rem);
+  line-height: 1.35;
+  color: rgba(170, 190, 220, 0.48);
+}
+
+@media (max-width: 640px) {
+  .sun-info {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .earth-canvas {
+    height: min(55vh, 480px);
+  }
+}
